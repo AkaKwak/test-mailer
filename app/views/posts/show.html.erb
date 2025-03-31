@@ -1,0 +1,29 @@
+<% content_for :title, "Showing post" %>
+
+<div class="mx-auto md:w-2/3 w-full">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <div class="bg-white p-6 rounded-lg shadow-md">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-3xl font-bold"><%= @post.title %></h1>
+      <div class="text-sm text-gray-500">
+        By <%= @post.user.email_address %> | 
+        <%= time_ago_in_words(@post.created_at) %> ago
+      </div>
+    </div>
+
+    <div class="prose max-w-none mb-6">
+      <%= @post.content %>
+    </div>
+
+    <div class="flex justify-end space-x-2">
+      <%= link_to "Back to posts", posts_path, class: "text-gray-600 hover:text-gray-800" %>
+      <% if @post.user == Current.user %>
+        <%= link_to "Edit", edit_post_path(@post), class: "text-green-600 hover:text-green-800" %>
+        <%= button_to "Delete", post_path(@post), method: :delete, class: "text-red-600 hover:text-red-800", form: { data: { turbo_confirm: "Are you sure?" } } %>
+      <% end %>
+    </div>
+  </div>
+</div>
